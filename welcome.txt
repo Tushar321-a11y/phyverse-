@@ -1,0 +1,7 @@
+Welcome to Phyverse.
+
+This is a sample note. To add your own notes:
+1. Upload a PDF or .txt file into the notes folder on GitHub.
+2. Add one entry for it in notes.json.
+
+You can delete this sample once your own notes are in.
