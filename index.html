@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phyverse | Physics Notes</title>
+<meta name="description" content="Free physics notes in PDF and text, sorted by topic.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#0e1424;--sf:#161e36;--tx:#e8ecf8;--mu:#9aa5c6;--ac:#7cc4ff;--ac2:#1d2a4d;--bd:#28365e;--on:#0e1424}
+@media (prefers-color-scheme:light){:root{--bg:#f4f6fc;--sf:#fff;--tx:#141a2e;--mu:#58628a;--ac:#1456b8;--ac2:#e6eefc;--bd:#d2daf0;--on:#fff}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 88% 0%,var(--ac2),transparent 60%),radial-gradient(ellipse at 0% 100%,var(--ac2),transparent 55%),var(--bg);background-attachment:fixed;color:var(--tx);font:16px/1.55 Georgia,"Times New Roman",serif}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;color:var(--ac);opacity:.22}
+main{max-width:720px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:2rem;margin:0}
+.sub{color:var(--mu);margin:2px 0 18px;font-family:system-ui,sans-serif;font-size:.9rem}
+input,select,a.b,button{font:inherit;font-family:system-ui,sans-serif}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.row>*{flex:1 1 150px}
+.item{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-family:system-ui,sans-serif}
+.item h3{margin:0 0 2px;font-size:1.02rem}
+.meta{color:var(--mu);font-size:.8rem;margin-bottom:8px}
+.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:20px;padding:1px 9px;font-size:.75rem;margin-right:4px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+a.b,button{padding:7px 13px;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:var(--on);cursor:pointer;font-weight:600;font-size:.85rem;text-decoration:none}
+a.g,button.g{background:transparent;color:var(--ac)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.empty{text-align:center;color:var(--mu);padding:28px 10px;font-family:system-ui,sans-serif}
+#view{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:20}
+#view.on{display:flex}
+#vh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:8px;border-bottom:1px solid var(--bd);font-family:system-ui,sans-serif}
+#vb{flex:1;overflow:auto;padding:16px;white-space:pre-wrap;max-width:720px;width:100%;margin:0 auto}
+</style>
+</head>
+<body>
+<svg id="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+<g transform="translate(310 150)"><ellipse rx="110" ry="38"/><ellipse rx="110" ry="38" transform="rotate(60)"/><ellipse rx="110" ry="38" transform="rotate(120)"/><circle r="7" fill="currentColor"/><circle cx="110" r="4" fill="currentColor"/><circle cx="-55" cy="-33" r="4" fill="currentColor" transform="rotate(60)"/><circle cx="-55" cy="33" r="4" fill="currentColor" transform="rotate(120)"/></g>
+<path d="M-10 690 Q15 650 40 690 T90 690 T140 690 T190 690 T240 690 T290 690 T340 690 T390 690 T440 690"/>
+<path d="M-10 715 Q15 685 40 715 T90 715 T140 715 T190 715 T240 715 T290 715 T340 715 T390 715 T440 715" opacity=".6"/>
+<path d="M-10 740 Q15 720 40 740 T90 740 T140 740 T190 740 T240 740 T290 740 T340 740 T390 740 T440 740" opacity=".35"/>
+<g fill="currentColor" stroke="none"><circle cx="40" cy="60" r="1.5"/><circle cx="120" cy="30" r="1"/><circle cx="70" cy="210" r="1.5"/><circle cx="180" cy="310" r="1"/><circle cx="30" cy="400" r="1.5"/><circle cx="360" cy="420" r="1"/><circle cx="250" cy="520" r="1.5"/><circle cx="90" cy="560" r="1"/><circle cx="340" cy="600" r="1.5"/></g>
+<g fill="currentColor" stroke="none" font-family="Georgia,serif" font-style="italic" font-size="22"><text x="24" y="480">E = mc²</text><text x="230" y="380" font-size="18">F = ma</text><text x="40" y="300" font-size="18">iħ ∂ψ/∂t = Ĥψ</text></g>
+</svg>
+<main>
+<h1>Phyverse</h1>
+<p class="sub">Physics notes in PDF and text. Search by topic and read anywhere.</p>
+<div class="row"><input id="q" type="search" placeholder="Search notes" aria-label="Search notes"><select id="ft" aria-label="Topic"><option value="">All topics</option></select></div>
+<div id="list"><div class="empty">Loading notes...</div></div>
+</main>
+<div id="view"><div id="vh"><strong id="vt"></strong><button id="vc" class="g" type="button">Close</button></div><div id="vb"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let notes=[];
+const isPdf=n=>/\.pdf$/i.test(n.file);
+function render(){
+  const topics=[...new Set(notes.map(n=>n.topic))].sort(),cur=$('ft').value;
+  $('ft').innerHTML='<option value="">All topics</option>'+topics.map(t=>`<option${t===cur?' selected':''}>${esc(t)}</option>`).join('');
+  const q=$('q').value.toLowerCase(),f=$('ft').value;
+  const shown=notes.filter(n=>(!f||n.topic===f)&&(!q||(n.title+' '+(n.tags||[]).join(' ')+' '+n.topic).toLowerCase().includes(q)));
+  $('list').innerHTML=shown.length?shown.map((n,i)=>`<div class="item"><h3>${esc(n.title)}</h3>
+  <div class="meta">${isPdf(n)?'PDF':'Text note'}${n.date?' · '+esc(n.date):''}</div>
+  <span class="tag">${esc(n.topic)}</span>${(n.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}
+  <div class="acts">${isPdf(n)?`<a class="b" href="${encodeURI(n.file)}" target="_blank" rel="noopener">Open PDF</a>`:`<button type="button" data-i="${notes.indexOf(n)}">Read</button>`}<a class="b g" href="${encodeURI(n.file)}" download>Download</a></div></div>`).join('')
+  :`<div class="empty">${notes.length?'No notes match your search.':'No notes yet.'}</div>`;
+}
+$('q').oninput=render;$('ft').onchange=render;
+$('list').onclick=async e=>{
+  const b=e.target.closest('button[data-i]');if(!b)return;
+  const n=notes[b.dataset.i];$('vt').textContent=n.title;$('vb').textContent='Loading...';$('view').classList.add('on');
+  try{const r=await fetch(n.file);$('vb').textContent=await r.text()}catch(err){$('vb').textContent='Could not load this note.'}
+};
+$('vc').onclick=()=>$('view').classList.remove('on');
+fetch('notes.json').then(r=>r.json()).then(d=>{notes=d.reverse();render()}).catch(()=>{$('list').innerHTML='<div class="empty">Could not load notes.json. Check that it is valid JSON.</div>'});
+</script>
+</body>
+</html>
